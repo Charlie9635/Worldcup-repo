@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA World Cup 2026 | Official Qualification Dashboard</title>
+  <meta name="description" content="Premium FIFA World Cup 2026 qualification dashboard — qualified teams, live standings, fixtures and statistics." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (optional icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- PRELOADER                                      -->
+  <!-- ============================================= -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-ring"></div>
+    <p class="preloader-text">LOADING TOURNAMENT DATA</p>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- BACKGROUND ATMOSPHERE (particles / blur orbs)  -->
+  <!-- ============================================= -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="blur-orb orb-gold"></div>
+    <div class="blur-orb orb-blue"></div>
+    <div class="blur-orb orb-purple"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- HEADER / STICKY NAVIGATION                     -->
+  <!-- ============================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <a href="#top" class="brand" aria-label="FIFA World Cup 2026 Home">
+        <span class="brand-badge">
+          <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">WORLD CUP</span>
+          <span class="brand-year">2026&nbsp;QUALIFIERS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#fixtures" class="nav-link">Fixtures</a></li>
+          <li><a href="#qualified" class="nav-link">Qualified</a></li>
+          <li><a href="#standings" class="nav-link">Standings</a></li>
+          <li><a href="#groups" class="nav-link">Yet to Qualify</a></li>
+          <li><a href="#statistics" class="nav-link">Statistics</a></li>
+          <li><a href="#news" class="nav-link">News</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap" role="search">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="globalSearch"
+            class="search-input"
+            placeholder="Search nations, fixtures..."
+            aria-label="Search countries and fixtures"
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / luxury mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="header-glow-line" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================= -->
+    <!-- HERO SECTION                                   -->
+    <!-- ============================================= -->
+    <section class="hero" id="hero">
+      <div class="hero-content reveal">
+        <span class="eyebrow"><i class="fa-solid fa-earth-americas"></i> United 2026 &middot; USA &bull; Canada &bull; Mexico</span>
+        <h1 class="hero-title">
+          FIFA <span class="text-gradient-gold">WORLD CUP</span> 2026
+        </h1>
+        <p class="hero-subtitle">
+          The road to the 23rd FIFA World Cup. Track every qualified nation, every
+          survival battle, and every fixture on the path to global football's
+          greatest stage — in real time.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#qualified" class="btn btn-gold ripple">
+            <i class="fa-solid fa-flag-checkered"></i> View Qualified Teams
+          </a>
+          <a href="#fixtures" class="btn btn-ghost ripple">
+            <i class="fa-solid fa-calendar-days"></i> Upcoming Fixtures
+          </a>
+        </div>
+
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span></span>
+          <p>Scroll</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- LIVE STATISTICS STRIP                          -->
+    <!-- ============================================= -->
+    <section class="stats-strip" id="statistics" aria-label="Tournament statistics">
+      <div class="section-heading reveal">
+        <span class="section-tag">By The Numbers</span>
+        <h2>Tournament Statistics</h2>
+      </div>
+
+      <div class="stats-grid reveal" id="statsGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- CENTERPIECE: TROPHY + QUALIFIED / YET-TO-QUALIFY -->
+    <!-- ============================================= -->
+    <section class="centerpiece" id="qualified" aria-label="Qualification overview">
+
+      <div class="centerpiece-grid">
+
+        <!-- LEFT: QUALIFIED TEAMS -->
+        <div class="side-panel left-panel reveal">
+          <div class="panel-heading">
+            <span class="section-tag tag-emerald">Confirmed</span>
+            <h2>Qualified Nations</h2>
+            <p>Teams who have punched their ticket to North America.</p>
+          </div>
+          <div class="mini-filter-row" id="qualifiedFilterRow">
+            <button class="chip active" data-confed="ALL">All</button>
+          </div>
+          <div class="qualified-grid" id="qualifiedGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- CENTER: TROPHY PLACEHOLDER -->
+        <div class="trophy-column reveal">
+          <div class="trophy-connector connector-left" aria-hidden="true"></div>
+
+          <div id="trophy-placeholder" role="img" aria-label="FIFA World Cup Trophy placeholder">
+            <div class="trophy-ring ring-1"></div>
+            <div class="trophy-ring ring-2"></div>
+            <div class="trophy-ring ring-3"></div>
+            <div class="trophy-glass">
+              <img src="img/HHHH.png" alt="Fifa WorldCup">
+              <p class="trophy-label">WORLD CUP 26</p>
+            </div>
+            <div class="trophy-glow-pulse"></div>
+          </div>
+
+          <div class="trophy-caption">
+            <h3>26</h3>
+            <p>Nations. One Trophy. One Dream.</p>
+          </div>
+
+          <div class="trophy-connector connector-right" aria-hidden="true"></div>
+        </div>
+
+        <!-- RIGHT: YET TO QUALIFY -->
+        <div class="side-panel right-panel reveal">
+          <div class="panel-heading">
+            <span class="section-tag tag-amber">Still Fighting</span>
+            <h2>Yet To Qualify</h2>
+            <p>Nations still battling through playoffs and final rounds.</p>
+          </div>
+          <div class="mini-filter-row" id="pendingFilterRow">
+            <button class="chip active" data-status="ALL">All</button>
+            <button class="chip" data-status="Still Alive">Still Alive</button>
+            <button class="chip" data-status="Playoffs">Playoffs</button>
+            <button class="chip" data-status="Eliminated">Eliminated</button>
+          </div>
+          <div class="pending-grid" id="pendingGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- GLOBAL FILTER TOOLBAR                          -->
+    <!-- ============================================= -->
+    <section class="filter-toolbar" id="groups" aria-label="Filter controls">
+      <div class="section-heading reveal">
+        <span class="section-tag">Refine</span>
+        <h2>Filter The Field</h2>
+      </div>
+
+      <div class="toolbar-inner reveal">
+        <div class="toolbar-group">
+          <label for="continentFilter">Confederation</label>
+          <select id="continentFilter" class="select-control">
+            <option value="ALL">All Confederations</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="statusFilter">Qualification Status</label>
+          <select id="statusFilter" class="select-control">
+            <option value="ALL">All Statuses</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Still Alive">Still Alive</option>
+            <option value="Playoffs">Playoffs</option>
+            <option value="Eliminated">Eliminated</option>
+          </select>
+        </div>
+
+        <button class="btn btn-outline" id="resetFilters">
+          <i class="fa-solid fa-arrow-rotate-left"></i> Reset Filters
+        </button>
+      </div>
+
+      <p class="filter-result-count" id="filterResultCount" aria-live="polite"></p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FIXTURES SECTION                               -->
+    <!-- ============================================= -->
+    <section class="fixtures-section" id="fixtures" aria-label="Upcoming fixtures">
+      <div class="section-heading reveal">
+        <span class="section-tag tag-blue">Match Center</span>
+        <h2>Upcoming Fixtures</h2>
+        <p>Live countdowns to the next round of qualification battles.</p>
+      </div>
+
+      <div class="fixtures-grid reveal" id="fixturesGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- STANDINGS TABLE                                 -->
+    <!-- ============================================= -->
+    <section class="standings-section" id="standings" aria-label="Qualification standings table">
+      <div class="section-heading reveal">
+        <span class="section-tag tag-silver">Qualification Table</span>
+        <h2>Live Standings</h2>
+        <p>Sortable, searchable qualification standings across every confederation.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="standings-table" id="standingsTable">
+          <thead>
+            <tr>
+              <th data-sort="rank">#</th>
+              <th data-sort="name">Country</th>
+              <th data-sort="played" class="hide-sm">MP</th>
+              <th data-sort="wins" class="hide-sm">W</th>
+              <th data-sort="draws" class="hide-sm">D</th>
+              <th data-sort="losses" class="hide-sm">L</th>
+              <th data-sort="gd" class="hide-xs">GD</th>
+              <th data-sort="points">Pts</th>
+              <th data-sort="status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="tableEmptyState" hidden>
+          <i class="fa-solid fa-binoculars"></i>
+          <p>No nations match your search. Try a different filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- NEWS SECTION                                    -->
+    <!-- ============================================= -->
+    <section class="news-section" id="news" aria-label="Tournament news">
+      <div class="section-heading reveal">
+        <span class="section-tag tag-gold">Latest</span>
+        <h2>Tournament News</h2>
+      </div>
+
+      <div class="news-grid reveal" id="newsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================= -->
+  <!-- FOOTER                                          -->
+  <!-- ============================================= -->
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-badge"><i class="fa-solid fa-trophy"></i></span>
+        <div>
+          <p class="footer-title">FIFA WORLD CUP 2026</p>
+          <p class="footer-sub">United States &bull; Canada &bull; Mexico</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#fixtures">Fixtures</a>
+        <a href="#qualified">Qualified</a>
+        <a href="#standings">Standings</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#news">News</a>
+      </nav>
+
+      <div class="footer-social" aria-label="Social links">
+        <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <p class="footer-legal">This is a concept dashboard for demonstration purposes &middot; Not affiliated with FIFA</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
